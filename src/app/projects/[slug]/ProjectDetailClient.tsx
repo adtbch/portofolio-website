@@ -98,7 +98,7 @@ export default function ProjectDetailClient({
             {project.title}
           </h1>
           {project.subtitle && (
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+            <p className="text-base sm:text-lg text-muted-foreground w-full">
               {project.subtitle}
             </p>
           )}
@@ -220,13 +220,13 @@ export default function ProjectDetailClient({
         )}
 
         {project.description && (
-          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl">
+          <p className="text-base text-muted-foreground leading-relaxed w-full whitespace-pre-line">
             {project.description}
           </p>
         )}
 
         {project.challenge && (
-          <section className="flex flex-col gap-3 max-w-3xl">
+          <section className="flex flex-col gap-3 w-full">
             <h2 className="font-heading text-xl font-semibold text-foreground">
               Tantangan
             </h2>
@@ -237,7 +237,7 @@ export default function ProjectDetailClient({
         )}
 
         {project.solution && (
-          <section className="flex flex-col gap-3 max-w-3xl">
+          <section className="flex flex-col gap-3 w-full">
             <h2 className="font-heading text-xl font-semibold text-foreground">
               Solusi
             </h2>
