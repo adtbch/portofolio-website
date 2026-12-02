@@ -6,10 +6,17 @@ import { useState, useEffect, useCallback } from "react";
 interface ProjectGalleryProps {
   images: string[];
   projectTitle: string;
+  initialIndex?: number | null;
 }
 
-export function ProjectGallery({ images, projectTitle }: ProjectGalleryProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+export function ProjectGallery({
+  images,
+  projectTitle,
+  initialIndex = null,
+}: ProjectGalleryProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(
+    initialIndex ?? null
+  );
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const closeLightbox = useCallback(() => {
@@ -109,6 +116,7 @@ export function ProjectGallery({ images, projectTitle }: ProjectGalleryProps) {
               height={1080}
               className="max-w-[90vw] max-h-[90vh] object-contain"
               priority
+              loading="lazy"
             />
           </div>
 
