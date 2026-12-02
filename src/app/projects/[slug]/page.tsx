@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { TechBadge } from "@/components/shared/tech-badge";
+import { ProjectGallery } from "@/components/sections/project-gallery";
 import { getProjectBySlug } from "@/lib/queries";
 import { buildCoverUrl } from "@/lib/cloudinary/url";
 
@@ -135,26 +136,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
 
         {gallery.length > 0 && (
-          <section className="flex flex-col gap-4">
-            <h2 className="font-heading text-xl font-semibold text-foreground">Galeri</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {gallery.map((src, i) => (
-                <div
-                  key={`${src}-${i}`}
-                  className="relative aspect-video w-full overflow-hidden border border-border bg-surface"
-                >
-                  <Image
-                    src={src}
-                    alt={`${project.title} — gambar ${i + 1}`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
+          <ProjectGallery images={gallery} projectTitle={project.title} />
         )}
       </Container>
     </article>
