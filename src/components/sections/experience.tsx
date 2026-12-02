@@ -57,9 +57,23 @@ export default async function Experience() {
                   </div>
                 )}
                 {Array.isArray(exp.projects) && exp.projects.length > 0 && (
-                  <div className="mt-6 space-y-4">
+                  <div className="mt-6 space-y-3">
                     <h4 className="font-mono text-xs uppercase text-muted-foreground">Proyek Terkait</h4>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <div className="divide-y divide-border border-y border-border md:hidden">
+                      {exp.projects.map((proj) => (
+                        <Link
+                          key={proj.id}
+                          href={`/projects/${proj.slug}`}
+                          className="flex min-h-12 items-center justify-between gap-4 py-3 font-mono text-sm text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-inset"
+                        >
+                          <span className="min-w-0 truncate">{proj.title}</span>
+                          <span aria-hidden="true" className="shrink-0 text-accent">↗</span>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className="hidden grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                       {exp.projects.map((proj) => (
                         <Link
                           key={proj.id}
