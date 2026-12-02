@@ -7,7 +7,7 @@ export default async function FeaturedWorks() {
   const projects = await getFeaturedProjects();
 
   return (
-    <section id="works" className="py-12 sm:py-16 lg:py-20">
+    <section id="works" className="py-10 sm:py-16 lg:py-20">
       <Container className="flex flex-col gap-8">
         <SectionHeading index="04" title="Karya Unggulan" />
         {projects.length === 0 ? (

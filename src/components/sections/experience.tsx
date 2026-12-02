@@ -8,7 +8,7 @@ export default async function Experience() {
   const experiences = await getExperiences();
 
   return (
-    <section id="experience" className="py-16 sm:py-24">
+    <section id="experience" className="py-10 sm:py-16 lg:py-20">
       <Container>
         <SectionHeading index="03" title="Pengalaman" />
         {experiences.length === 0 ? (
@@ -18,21 +18,21 @@ export default async function Experience() {
             </p>
           </div>
         ) : (
-          <ol className="relative border-l border-border ml-3 space-y-10">
+          <ol className="relative border-l border-border ml-2 sm:ml-3 space-y-8 sm:space-y-10">
             {experiences.map((exp) => (
-              <li key={exp.id} className="ml-6">
-                <span className="absolute -left-2.5 flex h-5 w-5 items-center justify-center bg-accent ring-8 ring-background" />
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <li key={exp.id} className="ml-4 sm:ml-6">
+                <span className="absolute -left-2 sm:-left-2.5 top-1.5 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center bg-accent ring-4 sm:ring-8 ring-background" />
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-2">
                   <div>
-                    <h3 className="font-heading text-lg font-semibold text-foreground">
+                    <h3 className="font-heading text-base sm:text-lg font-semibold text-foreground">
                       {exp.role}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                       {exp.company}
                       {exp.location ? ` • ${exp.location}` : ""}
                     </p>
                   </div>
-                  <p className="font-mono text-xs text-muted-foreground">
+                  <p className="font-mono text-[11px] sm:text-xs text-muted-foreground">
                     {exp.start_date}
                     {exp.end_date ? ` — ${exp.end_date}` : " — Sekarang"}
                   </p>

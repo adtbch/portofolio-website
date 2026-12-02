@@ -32,7 +32,7 @@ export default async function Contact() {
         ];
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
+    <section id="contact" className="py-10 sm:py-16 lg:py-20">
       <Container className="flex flex-col items-center text-center gap-8">
         <div className="space-y-3 max-w-xl">
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">

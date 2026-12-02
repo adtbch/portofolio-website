@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 
 export default function About() {
   return (
-    <section id="about" className="py-12 sm:py-16 lg:py-20">
+    <section id="about" className="py-10 sm:py-16 lg:py-20">
       <Container className="flex flex-col gap-8">
         <SectionHeading index="01" title="Tentang Saya" />
         <div className="grid gap-8 lg:grid-cols-2">

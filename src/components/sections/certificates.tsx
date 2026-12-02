@@ -7,7 +7,7 @@ export default async function Certificates() {
   const certs = await getCertificates();
 
   return (
-    <section id="certificates" className="py-16 sm:py-24">
+    <section id="certificates" className="py-10 sm:py-16 lg:py-20">
       <Container>
         <SectionHeading index="05" title="Prestasi & Sertifikasi" description="Sertifikat profesional dan pencapaian keahlian." />
         {certs.length === 0 ? (

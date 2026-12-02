@@ -6,7 +6,7 @@ import SkillsClient from "./skills-client";
 export default async function Skills() {
   const skills = await getSkills();
   return (
-    <section id="skills" className="py-16 sm:py-24">
+    <section id="skills" className="py-10 sm:py-16 lg:py-20">
       <Container>
         <SectionHeading
           index="06"
