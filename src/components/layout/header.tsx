@@ -130,7 +130,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi mobile"
-          className="fixed inset-x-0 top-14 bottom-0 z-50 bg-background/95 backdrop-blur-xl md:hidden flex flex-col justify-between border-t border-border overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-x-0 top-14 z-[60] h-[calc(100dvh-3.5rem)] bg-background/95 backdrop-blur-xl md:hidden flex flex-col justify-between border-t border-border overflow-y-auto"
         >
           <div className="flex flex-col divide-y divide-border/60 px-5 py-4">
             <div className="pb-3 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
