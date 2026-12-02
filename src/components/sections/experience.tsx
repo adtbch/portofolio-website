@@ -66,7 +66,7 @@ export default async function Experience() {
                           href={`/projects/${proj.slug}`}
                           className="group bg-surface border border-border rounded-lg p-4 hover:border-accent/50 transition-colors"
                         >
-                          <div className="aspect-video mb-3 overflow-hidden rounded bg-muted max-w-xs mx-auto">
+                          <div className="aspect-video mb-3 overflow-hidden rounded bg-muted max-w-xs mx-auto relative">
                             {proj.cover_image_url ? (
                               <Image
                                 src={proj.cover_image_url}
