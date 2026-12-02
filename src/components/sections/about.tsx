@@ -12,12 +12,12 @@ export default function About() {
               Backend Developer & Robotics Engineer
             </h3>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Lulusan Teknik Informatika Universitas Islam Sultan Agung dengan pengalaman dalam pengembangan perangkat lunak, backend, embedded system, dan robotika. Aktif dalam riset dan kompetisi robotika hingga tingkat nasional serta meraih Juara 2 kompetisi Web Development tingkat nasional.
+              Lulusan Teknik Informatika Universitas Islam Sultan Agung dengan pengalaman dalam pengembangan perangkat lunak, backend, <span className="text-foreground font-medium">embedded system, dan robotika</span>. Aktif dalam riset dan kompetisi robotika hingga tingkat nasional serta meraih <span className="text-foreground font-medium">Juara 2 kompetisi Web Development tingkat nasional</span>.
             </p>
           </div>
           <div className="flex flex-col gap-4">
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Terbiasa menggunakan C/C++, Python, Golang, PHP, SQL, ESP32, dan berbagai teknologi pengembangan perangkat lunak. Memiliki pengalaman mengembangkan sistem elektronik dan pemrograman Automated Guided Vehicle (AGV), REST API menggunakan Golang, serta aplikasi berbasis web. Berbasis di Batang, Jawa Tengah, terbuka untuk kolaborasi proyek web, backend, dan IoT.
+              Terbiasa menggunakan <span className="text-foreground font-medium">Golang, PHP, Python, C/C++, SQL, dan ESP32</span> dalam pengembangan sistem. Memiliki pengalaman membangun sistem navigasi dan pemrograman <span className="text-foreground font-medium">Automated Guided Vehicle (AGV)</span>, arsitektur <span className="text-foreground font-medium">RESTful API berkinerja tinggi</span>, serta aplikasi web modern. Berbasis di Batang, Jawa Tengah, terbuka untuk kolaborasi engineering backend, cloud, dan IoT.
             </p>
           </div>
         </div>

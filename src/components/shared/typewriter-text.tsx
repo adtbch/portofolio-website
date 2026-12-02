@@ -13,9 +13,9 @@ interface TypewriterTextProps {
 export function TypewriterText({
   text,
   className = '',
-  typingSpeed = 70,
-  deletingSpeed = 40,
-  pauseDelay = 1000,
+  typingSpeed = 35,
+  deletingSpeed = 25,
+  pauseDelay = 1500,
 }: TypewriterTextProps) {
   const roles = text
     .split(',')

@@ -30,7 +30,7 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
           <button
             key={f.key}
             onClick={() => setActive(f.key)}
-            className={`px-4 py-2 rounded text-sm transition-colors ${active === f.key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}
+            className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider rounded-xs border transition-colors ${active === f.key ? 'border-accent bg-accent text-background font-semibold' : 'border-border bg-surface text-muted-foreground hover:border-accent/60 hover:text-foreground'}`}
           >
             {f.label}
           </button>
@@ -53,7 +53,7 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
               const groupSkills = filteredSkills.filter(s => s.group === f.key);
               if (groupSkills.length === 0) return null;
               return (
-                <div key={f.key} className="rounded-lg border border-border bg-surface p-4">
+                <div key={f.key} className="rounded-xs border border-border bg-surface p-4">
                   <h3 className="mb-3 text-sm font-medium text-foreground">{GROUP_LABELS[f.key as SkillGroup]}</h3>
                   <div className="flex flex-wrap gap-2">
                     {groupSkills.map(skill => (
@@ -72,7 +72,7 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
 
 function SkillCard({ skill }: { skill: Skill }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-foreground transition-colors hover:border-accent/50 hover:bg-accent/5">
+    <span className="inline-flex items-center gap-1.5 rounded-xs border border-border px-2.5 py-1 text-xs text-foreground transition-colors hover:border-accent/60 hover:bg-accent/5">
       {skill.icon_url && (
         <img src={skill.icon_url} alt={skill.name} className="h-4 w-4 object-contain" />
       )}
