@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Container } from "@/components/layout/container";
 import Link from "next/link";
+import Image from "next/image";
 import { getExperiences } from "@/lib/queries";
 
 export default async function Experience() {
@@ -67,22 +68,28 @@ export default async function Experience() {
                         >
                           <div className="aspect-video mb-3 overflow-hidden rounded bg-muted">
                             {proj.cover_image_url ? (
-                              <img
+                              <Image
                                 src={proj.cover_image_url}
                                 alt={proj.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                fill
+                                sizes="(max-width: 640px) 100vw, 50vw"
+                                className="object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             ) : proj.images && proj.images.length > 0 ? (
-                              <img
+                              <Image
                                 src={proj.images[0].url}
                                 alt={proj.images[0].alt || proj.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                fill
+                                sizes="(max-width: 640px) 100vw, 50vw"
+                                className="object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             ) : proj.gallery && proj.gallery.length > 0 ? (
-                              <img
+                              <Image
                                 src={proj.gallery[0]}
                                 alt={proj.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                fill
+                                sizes="(max-width: 640px) 100vw, 50vw"
+                                className="object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">

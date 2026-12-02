@@ -61,7 +61,7 @@ export interface Education {
   published: boolean;
 }
 
-export type SkillGroup = "languages" | "frameworks" | "databases" | "tools" | "embedded";
+export type SkillGroup = "languages" | "frameworks" | "databases" | "tools" | "others";
 
 export interface Skill {
   id: string;

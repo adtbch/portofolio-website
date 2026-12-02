@@ -2,12 +2,18 @@ import { Container } from "@/components/layout/container";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 export default async function Contact() {
-  const supabase = createServerSupabase();
-  const { data: socials } = await supabase
-    .from("socials")
-    .select("platform,label,url")
-    .eq("published", true)
-    .order("sort_order");
+  let socials: { platform: string; label: string | null; url: string }[] = [];
+  try {
+    const supabase = createServerSupabase();
+    const { data } = await supabase
+      .from("socials")
+      .select("platform,label,url")
+      .eq("published", true)
+      .order("sort_order");
+    socials = (data as { platform: string; label: string | null; url: string }[]) || [];
+  } catch {
+    socials = [];
+  }
 
   const links =
     socials && socials.length > 0
@@ -29,7 +35,6 @@ export default async function Contact() {
     <section id="contact" className="py-16 sm:py-24">
       <Container className="flex flex-col items-center text-center gap-8">
         <div className="space-y-3 max-w-xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">06</span>
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
             Mari Terhubung
           </h2>
