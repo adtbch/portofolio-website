@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function AdminNav() {
   const pathname = usePathname();
@@ -45,17 +45,46 @@ export function AdminNav() {
 export function AdminMobileNav({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const pathname = usePathname();
 
-  const links = [
-    { href: "/admin/projects", label: "Projects" },
-    { href: "/admin/experiences", label: "Experiences" },
-    { href: "/admin/skills", label: "Skills" },
-    { href: "/admin/certificates", label: "Certificates" },
-    { href: "/admin/hero-settings", label: "Hero" },
-    { href: "/admin/about-settings", label: "About" },
-    { href: "/admin/education", label: "Education" },
-    { href: "/admin/socials", label: "Socials" },
-    { href: "/admin/site-settings", label: "Site Settings" },
-    { href: "/admin/contact-messages", label: "Messages" },
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      document.addEventListener("keydown", handleEscape);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
+
+  const groups = [
+    {
+      title: "Konten",
+      items: [
+        { href: "/admin/projects", label: "Projects" },
+        { href: "/admin/experiences", label: "Experiences" },
+        { href: "/admin/skills", label: "Skills" },
+        { href: "/admin/certificates", label: "Certificates" },
+      ],
+    },
+    {
+      title: "Pengaturan",
+      items: [
+        { href: "/admin/hero-settings", label: "Hero" },
+        { href: "/admin/about-settings", label: "About" },
+        { href: "/admin/education", label: "Education" },
+        { href: "/admin/socials", label: "Socials" },
+        { href: "/admin/site-settings", label: "Site Settings" },
+      ],
+    },
+    {
+      title: "Akun",
+      items: [
+        { href: "/admin/contact-messages", label: "Messages" },
+      ],
+    },
   ];
 
   return (
@@ -64,31 +93,43 @@ export function AdminMobileNav({ isOpen, onClose }: { isOpen: boolean; onClose: 
       aria-label="Navigasi admin mobile"
       role="dialog"
       aria-modal="true"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
+      <div className="flex-1 flex justify-end">
+        <div className="w-full max-w-[260px] h-full bg-[#0a0a0a] border-l border-[#2a2a2a] flex flex-col">
       <div className="flex items-center justify-between px-6 py-4 border-b border-[#2a2a2a]">
         <p className="font-heading font-bold text-[10px] tracking-widest text-[#22d3ee]">Menu</p>
         <button onClick={onClose} className="text-[#a1a1aa] hover:text-[#f5f5f7]">
           ✕
         </button>
       </div>
-      <nav className="flex-1 py-4 space-y-1 px-6">
-        {links.map((l) => {
-          const active = pathname === l.href;
-          return (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={onClose}
-              className={`block transition-colors px-4 py-3 text-[11px] font-mono uppercase tracking-widest rounded-sm ${
-                active
-                  ? "text-[#22d3ee] bg-[#1a1a1a] font-bold"
-                  : "text-[#a1a1aa] hover:text-[#f5f5f7] hover:bg-[#161616]"
-              }`}
-            >
-              {l.label}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 py-4 px-6 overflow-y-auto">
+        {groups.map((group) => (
+          <section key={group.title}>
+            <p className="px-4 py-2 text-[9px] font-mono uppercase tracking-widest text-[#666666]">{group.title}</p>
+            <div className="space-y-0.5">
+              {group.items.map((l) => {
+                const active = pathname === l.href;
+                return (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={onClose}
+                    className={`block transition-colors px-4 py-3 text-[11px] font-mono uppercase tracking-widest border-l-2 border-transparent ${
+                      active
+                        ? "text-[#22d3ee] bg-[#1a1a1a] border-[#22d3ee]"
+                        : "text-[#a1a1aa] hover:text-[#f5f5f7] hover:bg-[#161616]"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </nav>
       <div className="px-6 py-4 border-t border-[#2a2a2a]">
         <button
@@ -100,6 +141,8 @@ export function AdminMobileNav({ isOpen, onClose }: { isOpen: boolean; onClose: 
         >
           Keluar
         </button>
+      </div>
+        </div>
       </div>
     </div>
   );
