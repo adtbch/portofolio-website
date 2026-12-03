@@ -112,14 +112,25 @@ async function DashboardContent() {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-12">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight font-mono text-[#f5f5f7]">
-          // DASHBOARD
-        </h1>
-        <p className="text-sm text-[#a1a1aa] mt-2">
-          Selamat datang di panel kontrol portofolio. Pilih modul di bawah untuk mengelola konten database.
-        </p>
-      </div>
+      <section className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#22d3ee] mb-2">
+            Dashboard
+          </p>
+          <h1 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-[#f5f5f7]">
+            Ringkasan portofolio
+          </h1>
+          <p className="text-sm text-[#a1a1aa] mt-2 max-w-xl">
+            Kelola proyek, pengalaman, keterampilan, dan pesan masuk dari pengunjung.
+          </p>
+        </div>
+        <Link
+          href="/admin/projects"
+          className="bg-[#22d3ee] text-[#0a0a0a] px-4 py-2.5 text-xs font-mono uppercase tracking-widest hover:bg-[#06b6d4] transition-colors flex items-center gap-2"
+        >
+          + Tambah Proyek →
+        </Link>
+      </section>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {cards.map((card) => (

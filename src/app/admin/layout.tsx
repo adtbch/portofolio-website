@@ -1,7 +1,13 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { AdminNav, LogoutButton } from "./components";
+import {
+  AdminNav,
+  LogoutButton,
+  AdminMobileNav,
+  AdminMobileMenuToggle,
+  AdminHeaderActions,
+} from "./components";
 import { isAdminAuthed } from "@/lib/admin/auth";
 
 async function AdminHeader() {
@@ -12,18 +18,18 @@ async function AdminHeader() {
   if (!isAuthenticated) return null;
 
   return (
-    <header className="border-b border-[#2a2a2a] bg-[#151515] px-6 py-4 flex items-center justify-between">
+    <header className="border-b border-[#2a2a2a] bg-[#0a0a0a] px-6 py-4 flex items-center justify-between z-20">
       <div className="flex items-center space-x-6">
-        <Link href="/admin" className="font-mono font-bold text-[#22d3ee] tracking-wider text-sm">
+        <Link
+          href="/admin"
+          className="font-mono font-bold text-[#22d3ee] tracking-wider text-sm"
+        >
           // ADMIN.PANEL
         </Link>
         <AdminNav />
       </div>
-      <div className="flex items-center space-x-4">
-        <Link href="/" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#a1a1aa] hover:text-[#22d3ee] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22d3ee] focus-visible:rounded-sm">
-          View Site ↗
-        </Link>
-        <LogoutButton />
+      <div className="flex items-center space-x-4 md:space-x-2">
+        <AdminHeaderActions />
       </div>
     </header>
   );
@@ -35,8 +41,8 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#0f0f0f] text-[#f5f5f7] flex flex-col">
-      <Suspense fallback={<div className="h-16 bg-[#151515] border-b border-[#2a2a2a]" />}>
+    <div className="min-h-screen bg-[#0a0a0a] text-[#f5f5f7] flex flex-col admin-noise">
+      <Suspense fallback={<div className="h-16 bg-[#0a0a0a] border-b border-[#2a2a2a]" />}>
         <AdminHeader />
       </Suspense>
       <main className="flex-1">{children}</main>

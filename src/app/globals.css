@@ -9,6 +9,35 @@
   --border: #2a2a2a;
   --accent: #22d3ee;
   --accent-foreground: #0f0f0f;
+
+  /* Admin tokens */
+  --admin-bg: #0a0a0a;
+  --admin-surface: #161616;
+  --admin-card: #161616;
+  --admin-border: #2a2a2a;
+  --admin-border-strong: #333333;
+  --admin-text: #f5f5f7;
+  --admin-text-muted: #a1a1aa;
+  --admin-accent: #22d3ee;
+  --admin-accent-strong: #06b6d4;
+  --admin-danger: #ef4444;
+  --admin-danger-hover: #dc2626;
+  --admin-radius: 8px;
+  --admin-radius-lg: 12px;
+  --admin-shadow: 0 8px 24px rgba(0,0,0,.4);
+  --admin-shadow-lg: 0 20px 40px -12px rgba(0,0,0,.6);
+}
+
+/* Noise texture overlay for admin */
+.admin-noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  mix-blend-mode: overlay;
 }
 
 @theme inline {
